@@ -1,0 +1,40 @@
+#contact {
+  .contact-columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+
+    > div {
+      flex: 1 1 100%;
+    }
+  }
+
+  .socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@media (min-width: $tablet) {
+  #contact {
+    .contact-columns {
+      justify-content: space-between;
+
+      > div {
+        flex: 1 1 calc(50% - 12px);
+      }
+    }
+  }
+}
+
+@media (min-width: $desktop) {
+  #contact {
+    .contact-columns {
+      > div {
+        flex: 1 1 0;
+      }
+    }
+  }
+}

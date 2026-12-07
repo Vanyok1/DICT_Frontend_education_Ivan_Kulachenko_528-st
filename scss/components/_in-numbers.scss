@@ -1,0 +1,51 @@
+#numbers {
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    row-gap: 24px;
+
+    li {
+      flex: 0 0 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      &:nth-child(odd) {
+        border-left: 0;
+      }
+    }
+  }
+
+  .stat-value {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: $tablet) {
+  #numbers {
+    .stats {
+      li {
+        flex: 1 1 0;
+        min-width: 140px;
+
+        &:nth-child(odd):not(:last-child) {
+          border-left: 1px solid #ff3a3a;
+        }
+      }
+    }
+
+    .stat-value {
+      font-size: 48px;
+    }
+  }
+}
+
+@media (min-width: $desktop) {
+  #numbers {
+    .stat-value {
+      font-size: 56px;
+    }
+  }
+}

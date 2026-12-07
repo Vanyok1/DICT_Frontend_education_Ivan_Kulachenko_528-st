@@ -1,0 +1,41 @@
+#admission {
+  .admission {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .admission-img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+    }
+
+    .admission-form {
+      width: 100%;
+    }
+  }
+}
+
+@media (min-width: $tablet) {
+  #admission {
+    .admission {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 48px;
+
+      .admission-img {
+        position: sticky;
+        top: 100px;
+        flex: 0 0 40%;
+        width: 40%;
+        max-height: none;
+        min-width: 0;
+      }
+
+      .admission-form {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+    }
+  }
+}
