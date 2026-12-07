@@ -1,0 +1,23 @@
+#curriculum {
+  .tables-2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+
+    .curriculum-table {
+      flex: 1 1 100%;
+      width: auto;
+    }
+  }
+}
+
+@media (min-width: $tablet) {
+  #curriculum {
+    .tables-2 {
+      .curriculum-table {
+        flex-basis: calc(50% - 12px);
+      }
+    }
+  }
+}
