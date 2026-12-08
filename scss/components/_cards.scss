@@ -1,0 +1,39 @@
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.cards-4 {
+  > li {
+    flex: 0 0 100%;
+  }
+}
+
+.card h3 {
+  font-size: 48px;
+}
+
+@media (min-width: $tablet) {
+  .cards-4 {
+    > li {
+      flex-basis: calc(50% - 12px);
+    }
+  }
+
+  .card h3 {
+    font-size: 56px;
+  }
+}
+
+@media (min-width: $desktop) {
+  .cards-4 {
+    > li {
+      flex-basis: calc(25% - 18px);
+    }
+  }
+
+  .card h3 {
+    font-size: 64px;
+  }
+}

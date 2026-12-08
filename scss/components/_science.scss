@@ -1,0 +1,32 @@
+#science {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .science-text {
+    width: 100%;
+  }
+
+  .science-img {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: $tablet) {
+  #science {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+
+    .science-text {
+      flex: 1 1 50%;
+    }
+
+    .science-img {
+      flex: 1 1 50%;
+      min-width: 0;
+    }
+  }
+}
