@@ -1,0 +1,259 @@
+:root {
+  --menu-bg: #{$dark};
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 12px 0;
+  background: $dark;
+
+  .header-inner {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+    align-items: center;
+  }
+}
+
+.logo {
+  display: flex;
+  flex-shrink: 0;
+  width: 88px;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+nav {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  .burger-menu {
+    margin-left: auto;
+    width: fit-content;
+
+    .menu-toggle {
+      margin: 0;
+      padding: 6px 8px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      cursor: pointer;
+
+      &:hover,
+      &:focus {
+        background: var(--red-color);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $white;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  .main-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    justify-content: center;
+    font-weight: bold;
+
+    .menu-link {
+      display: inline-block;
+      padding: 6px 0;
+      text-decoration: none;
+      color: $white;
+      text-transform: uppercase;
+      font-weight: bold;
+      font-size: 12px;
+
+      &:hover {
+        color: $red;
+      }
+    }
+
+    &.show {
+      display: flex;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      padding: 20px;
+      background: var(--menu-bg);
+      border-top: 1px solid #333;
+    }
+  }
+}
+
+.search {
+  width: 24px;
+  flex-shrink: 0;
+
+  .search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $white;
+    cursor: pointer;
+
+    &:hover {
+      color: $red;
+    }
+  }
+}
+
+.lang {
+  width: 104px;
+  flex-shrink: 0;
+
+  .lang-wrapper {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    &::before {
+      content: "";
+      display: block;
+      width: 38px;
+      height: 24px;
+      border-radius: 100px;
+      border: 1px solid $white;
+      order: 2;
+      cursor: pointer;
+    }
+
+    li {
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 24px;
+      color: $grey;
+      position: relative;
+
+      a {
+        text-decoration: none;
+        color: $grey;
+        display: inline-block;
+        font-size: 14px;
+        font-weight: bold;
+        line-height: 24px;
+
+        &.is-active {
+          color: $white;
+        }
+      }
+
+      &.ua {
+        order: 1;
+
+        a {
+          &::after {
+            content: "";
+            display: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: url("../images/uk.png") no-repeat;
+            background-size: 18px 18px;
+            position: absolute;
+            top: 3px;
+            right: -31px;
+          }
+
+          &.is-active {
+            &::after {
+              display: block;
+            }
+          }
+        }
+      }
+
+      &.en {
+        order: 3;
+
+        a {
+          &::before {
+            content: "";
+            display: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: url("../images/en.png") no-repeat;
+            background-size: 18px 18px;
+            position: absolute;
+            top: 3px;
+            left: -31px;
+          }
+
+          &.is-active {
+            &::before {
+              display: block;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: $tablet) {
+  header {
+    padding: $base-padding 0;
+
+    .header-inner {
+      gap: 20px;
+    }
+  }
+
+  .logo {
+    width: 104px;
+  }
+
+  nav .burger-menu .menu-toggle {
+    padding: 7px 14px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: $desktop) {
+  nav {
+    justify-content: center;
+
+    .burger-menu {
+      display: none;
+    }
+
+    .main-menu,
+    .main-menu.show {
+      display: flex;
+      position: static;
+      width: auto;
+      padding: 0;
+      background: none;
+      border-top: 0;
+      gap: 12px 20px;
+    }
+  }
+}
